@@ -1,0 +1,10 @@
+prefix=@prefix@
+exec_prefix=@exec_prefix@
+libdir=@libdir@
+includedir=@includedir@
+
+Name: capiv2-api-headers
+Description: Common capiv2-api-headers for Audio-Reach
+Version: @VERSION@
+Libs: -L${libdir}
+Cflags: -I${includedir}/capiv2_api
