@@ -18,11 +18,3 @@ LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/capiv2_api
 LOCAL_VENDOR_MODULE := true
 
 include $(BUILD_HEADER_LIBRARY)
-
-include $(CLEAR_VARS)
-
-LOCAL_MODULE                := libarmemlog_headers
-LOCAL_VENDOR_MODULE         := true
-LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/audio_memlogger
-
-include $(BUILD_HEADER_LIBRARY)
