@@ -365,7 +365,7 @@ enum Key_Values_DevicePP_Tx {
     DEVICEPP_TX_VOICE_FLUENCE_PRO_EXT_EC        = 0xAD00002F,   /**< @h2xmle_name {Voice_Fluence_Pro_EXT_EC} @h2xmle_description {Multi MIC EXT_EC scenarios ; at least 3 or more Micss in a voice call}*/
     DEVICEPP_TX_EC_REF                          = 0xAD000030,   /**< @h2xmle_name {Record_Echo_Ref_Mux} @h2xmle_description {Mux Capture data and Ec Ref}*/
     DEVICEPP_TX_AUDIO_FLUENCE_FFECNS            = 0xAD000032,   /**< @h2xmle_name {Audio_Fluence_FFECNS} @h2xmle_description {Fluence FFECNS record use case.}*/
-    DEVICEPP_TX_FLUENCE_SMECNS_OFFLOAD          = 0xAD000036,   /**< @h2xmle_name {Fluence_SEMCNS_Offload} @h2xmle_description {Single mic ECNS offload}*/
+    DEVICEPP_TX_FLUENCE_SMECNS_OFFLOAD          = 0xAD000036,   /**< @h2xmle_name {Fluence_SMECNS_Offload} @h2xmle_description {Single mic ECNS offload}*/
 };
 
 /**
