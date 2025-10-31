@@ -42,6 +42,9 @@ typedef uint32_t capi_v2_err_t;
 /** Operation needs more data or buffer space. */
 #define CAPI_V2_ENEEDMORE           (((uint32_t)1) << 4)
 
+/** Subsystem Restarted. */
+#define CAPI_V2_ENETRESET           (((uint32_t)1) << 5)
+
 /** Macro that checks whether a CAPIv2 error code has any error bits set. */
 #define CAPI_V2_FAILED(x) (CAPI_V2_EOK != (x))
 

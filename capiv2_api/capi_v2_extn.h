@@ -226,7 +226,15 @@ typedef enum _STAGE2_UV_WRAPPER_STRUCT_ID {
     STAGE2_UV_WRAPPER_ID_PARSE_CTIUV_MODEL,
     STAGE2_UV_WRAPPER_ID_CTIUV_PARAMS,
     STAGE2_UV_WRAPPER_ID_SET_REPEAT_PADDING,
+    STAGE2_UV_WRAPPER_ID_SSR_RECOVERY_CONFIG,
+    STAGE2_UV_WRAPPER_ID_MODEL_BACKEND_TYPE,
 }STAGE2_UV_WRAPPER_STRUCT_ID;
+
+typedef enum _STAGE2_UV_WRAPPER_MODEL_BACKEND_TYPE {
+    STAGE2_UV_WRAPPER_MODEL_BACKEND_TYPE_NONE = 0x0000,
+    STAGE2_UV_WRAPPER_MODEL_BACKEND_TYPE_EAI = 0x0001,
+    STAGE2_UV_WRAPPER_MODEL_BACKEND_TYPE_QNN = 0x0002,
+}STAGE2_UV_WRAPPER_MODEL_BACKEND_TYPE;
 
 /*
 stage2_uv_wrapper_result
@@ -321,6 +329,22 @@ typedef struct stage2_uv_wrapper_config {
     uint32_t user_model_size;
     uint8_t *p_user_model;
 } stage2_uv_wrapper_config_t;
+
+/*
+stage2_uv_wrapper_ssr_recovery_config_t
+This structure determines if SSR is handled by client or not.
+*/
+typedef struct stage2_uv_wrapper_ssr_recovery_config {
+    uint32_t client_handling_ssr;
+} stage2_uv_wrapper_ssr_recovery_config_t;
+
+/*
+stage2_uv_wrapper_model_backend_type_t
+This structure helps in determining the model backend type.
+*/
+typedef struct stage2_uv_wrapper_model_backend_type {
+    uint32_t backend_type;
+} stage2_uv_wrapper_model_backend_type_t;
 
 /*
 stage2_uv_wrapper_ctiuv_config_t
