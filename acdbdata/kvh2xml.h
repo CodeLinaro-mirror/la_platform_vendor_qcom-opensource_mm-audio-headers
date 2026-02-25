@@ -486,6 +486,7 @@ enum Key_Values_BtFormat {
     AAC_ABR         = 0xB5000006,   /**< @h2xmle_name {AAC_ABR}*/
     APTX_AD_QLEA    = 0xB5000007,   /**< @h2xmle_name {APTX_AD_QLEA}*/
     APTX_AD_R4      = 0xB5000008,   /**< @h2xmle_name {APTX_AD_R4}*/
+    APTX_PLUS       = 0xB500000A,   /**< @h2xmle_name {APTX_PLUS}*/
 };
 
 /**
