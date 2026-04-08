@@ -114,6 +114,8 @@ enum Key_Values_StreamRX {
     INCALL_MUSIC_COMPRESS_DOWNLINK  = 0xA100001C,   /**< @h2xmle_name {Incall_Music_Compress_Downlink}*/
     PCM_IMMUTABLE                   = 0xA1000008,   /**< @h2xmle_name {PCM_Immutable_Playback}*/
     CALL_TRANSLATION_RX             = 0xA1000009,   /**< @h2xmle_name {Call_Translation_Rx} @h2xmle_description {For Call Translation Rx use case with Voice and VoIP.}*/
+    PCM_OFFLOAD_PLAYBACK_MMAP       = 0xA100001E,   /**< @h2xmle_name {PCM_OFFLOAD_PLAYBACK_MMAP} @h2xmle_description {Type of MMAP-based playback is designed for power efficiency, with a significant amount of PCM data offloaded to the DSP. Unlike simple MMAP playback, which prioritizes latency.}*/
+    PCM_DEEP_BUFFER_MMAP            = 0xA100001D,   /**< @h2xmle_name {PCM_Deep_Buffer_Mmap_Playback}*/
 };
 
 /**
