@@ -63,7 +63,7 @@ extern "C" {
 /* Version format:
 external_major.external_minor.major.minor.revision.custom_alphabet.custom_number.reserved)
 (8.8.8.8.8.8.8.8 bits) */
-#define SML_VERSION 0x1003000100000000 // lib version 10.3_0.1.0
+#define SML_VERSION 0x1003000200000000 // lib version 10.3_0.2.0
 #define SML_COMBINED_MODEL_MAX_MODEL_NUM 5
 
 #define NUM_MAX_SETTING 10
@@ -1031,11 +1031,12 @@ typedef struct sml_bie_params {
     // When isTrackContUvScoresLow is true
     bool isAllowSelectNewEnrollsFromContUvScoresLow = false; // ignore the uv scores check during selection
     bool isIgnorePositiveUvThreshOffset4ContUvScoresLow = true;
-    uint8_t reserved_8b[5] = { 0, };
+    bool isResetDbAfterBieUpdate = false;
+    uint8_t reserved_8b[4] = { 0, };
     // 12b - total 20b
 
     //======== Quality check & Data collection related ========
-    uint32_t preTol4stg2KwBufferIn10Ms = 10; // 48
+    uint32_t preTol4stg2KwBufferIn10Ms = 48; // 48
     uint32_t postTol4stg2KwBufferIn10Ms = 36;
     uint32_t extraData4stg2KwBufferIn10Ms = 15;
 
@@ -1054,12 +1055,12 @@ typedef struct sml_bie_params {
     float minAudioLevel4Stage2Pdk = -60.0f;
     int32_t pdkStg2Thresh4Collection = 75;
 
-    float snrThreshInDb4Collection = 12.0f;
+    float snrThreshInDb4Collection = 15.0f;
     float signalRmsThreshInDb4Collection = 70.0f;
     // minimum required audio level to be used with basic (not pdk based)
     float minAudioLevel4Collection = -60.0f;
     int32_t uvStage2Thresh4NegativeLabel = 10;
-    int32_t uvStg2Thresh4Collection = 25;
+    int32_t uvStg2Thresh4Collection = 30;
     // 16*4b - total 84b
 
     //======== Samples Selection Criteria related ========
@@ -1074,13 +1075,13 @@ typedef struct sml_bie_params {
     float signalRmsThreshLowInDb = 70.0f;
     float signalRmsThreshMediumInDb = 70.0f;
     float signalRmsThreshHighInDb = 70.0f;
-    int32_t uvStg2ThreshHigh = 25;
-    int32_t uvStg2ThreshMedium = 25;
-    int32_t uvStg2ThreshLow = 25;
-    uint32_t minGapReqBetweenSelectedSamplesIndays = 1;
+    int32_t uvStg2ThreshHigh = 30;
+    int32_t uvStg2ThreshMedium = 30;
+    int32_t uvStg2ThreshLow = 30;
+    uint32_t minGapReqBetweenSelectedSamplesIndays = 0;
 
     int32_t fixedUvThresholdOffset = 0;
-    int32_t minTimeSpanInDays2Consider4Bie = 4; // newest - oldest sample timestamp difference
+    int32_t minTimeSpanInDays2Consider4Bie = 0; // newest - oldest sample timestamp difference
     // Not used currently (maybe in future)
     float iarTuning4ThresholdAdjustment = 10.0f; // i.e., 10%  // when isFixedUvThresholdOffset = 0, needs pre-negative stored data in db
     // 17*4b - total 152b
