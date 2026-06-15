@@ -31,6 +31,29 @@ typedef enum PDK_STAGE2_STRUCT_ID {
     SVA_ID_THRESHOLD_TABLE_CONFIG, /** threshold table */
 } SVA_STRUCT_ID;
 
+typedef enum {
+    MMA2_MEMORY_CONFIG = 0, /* refers to mma2_memory_config_t */
+    MMA2_STATIC_CONFIG,     /* refers to mma2_static_cfg_t */
+    MMA2_VERSION,           /* refers to mma2_ver_param_t */
+    MMA2_RESET,             /* no structure needed for reset */
+    MMA2_DETECTION_RESULT,  /* refers to mma2_detection_result_t */
+    MMA2_DEINIT_EAI,        /* no structure needed for deinit eAI */
+} MMA2_STRUCT_IDS;
+
+typedef enum {
+    MMA2_SUCCESS = 0,       /* Successful operation */
+    MMA2_FAIL,              /* General failure */
+    MMA2_INVALIDPARAM,      /* Invalid parameter passed */
+    MMA2_NULLREF,           /* Null pointer passed as parameter */
+    MMA2_DATA_WRONGSIZE,    /* Not enough memory allocated for data block in init */
+    MMA2_WRONGMODEL,        /* model does not match the expected signature or fails to be parsed */
+    MMA2_EAI_FAIL,         /* eAI utility failure */
+    MMA2_INVALIDSTATE,      /* Parameter set in invalid state */
+    MMA2_DETECTED,          /* Detection is successful */
+    MMA2_REJECTED,          /* Detection is rejected */
+    MMA2_NEED_MORE_DATA     /* Need more data to make a decision */
+} MMA2_result;
+
 typedef struct pdk_stage2_threshold_config {
     uint32_t struct_size;
     int32_t smm_threshold;
@@ -394,5 +417,29 @@ typedef struct stage2_uv_wrapper_ctiuv_config {
     int32_t timer_frames;
     uint32_t reserved[7];
 } stage2_uv_wrapper_ctiuv_config_t;
+
+typedef struct mma2_detection_result_t {
+    int32_t sig_level_1;
+    int32_t sig_level_2;
+    int32_t corr_level_1;
+    int32_t corr_level_2;
+    int32_t corr_level_3;
+    int32_t corr_level_4;
+    int32_t filt_level_1;
+    int32_t filt_level_2;
+    int32_t filt_level_3;
+    int32_t filt_level_4;
+    int32_t lvd_level_1;
+    int32_t lvd_level_2;
+    int32_t nvd_level_1;
+    int32_t nvd_level_2;
+    int32_t reserved1;
+    int32_t reserved2;
+} mma2_detection_result_t;
+
+typedef struct stage2_mma_detection_result {
+    uint32_t detection_status;
+    mma2_detection_result_t *det_config;
+} stage2_mma_detection_result_t;
 
 #endif /* #ifndef CAPI_V2_EXTN_H */
