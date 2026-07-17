@@ -63,7 +63,7 @@ extern "C" {
 /* Version format:
 external_major.external_minor.major.minor.revision.custom_alphabet.custom_number.reserved)
 (8.8.8.8.8.8.8.8 bits) */
-#define SML_VERSION 0x1003000200000000 // lib version 10.3_0.2.0
+#define SML_VERSION 0x1003000402000000 // lib version 10.3_0.4.2
 #define SML_COMBINED_MODEL_MAX_MODEL_NUM 5
 
 #define NUM_MAX_SETTING 10
@@ -77,6 +77,7 @@ external_major.external_minor.major.minor.revision.custom_alphabet.custom_number
 #define SML_BIE_MAX_DAYS_2_GET_DB_SAMPLES_INFO 1000
 #define SML_BIE_DB_PATH_MAX_STRING_LEN (512)
 #define SML_BIE_DB_PATH_WITH_FILENAME_MAX_STRING_LEN (1024)
+#define SML_BIE_N_MAX_POSITIVE_SELECTED 20
 
 // SVA 2.0
 // Keyword & User Identifier as zero terminated strings
@@ -911,6 +912,7 @@ typedef enum _sml_bie_status_enum {
     kBieUnsupportedSelectionCriteria = 115,
     kBieErrorCodeSmlUnMapped = 116,
     kBieErrorCodeUnMapped = 117,
+    kBieInvalidTimestamp = 118,  // timestamp is out of order (new sample older than newest stored)
 } sml_bie_status_enum;
 
 typedef struct sml_bie_config {
@@ -960,6 +962,7 @@ typedef struct sml_bie_data_and_qual_check_inp_cfg {
 #define SML_BIE_QUAL_FLAG_SNR_FAIL      (1u << 3)  // SNR below threshold
 #define SML_BIE_QUAL_FLAG_UV_GRAY       (1u << 4)  // UV score in gray zone
 #define SML_BIE_QUAL_FLAG_UV_INVALID    (1u << 5)  // UV score invalid (<-100)
+#define SML_BIE_QUAL_FLAG_TIMESTAMP_FAIL  (1u << 6)  // timestamp out of order
 
 typedef struct sml_bie_qual_check_output_info {
     int32_t is_store_sample_in_db;
@@ -1032,7 +1035,8 @@ typedef struct sml_bie_params {
     bool isAllowSelectNewEnrollsFromContUvScoresLow = false; // ignore the uv scores check during selection
     bool isIgnorePositiveUvThreshOffset4ContUvScoresLow = true;
     bool isResetDbAfterBieUpdate = false;
-    uint8_t reserved_8b[4] = { 0, };
+    bool enableZeroPaddingForPdk2ndStg = true;
+    uint8_t reserved_8b[3] = { 0, };
     // 12b - total 20b
 
     //======== Quality check & Data collection related ========
@@ -1055,7 +1059,7 @@ typedef struct sml_bie_params {
     float minAudioLevel4Stage2Pdk = -60.0f;
     int32_t pdkStg2Thresh4Collection = 75;
 
-    float snrThreshInDb4Collection = 15.0f;
+    float snrThreshInDb4Collection = 12.0f;
     float signalRmsThreshInDb4Collection = 70.0f;
     // minimum required audio level to be used with basic (not pdk based)
     float minAudioLevel4Collection = -60.0f;
@@ -1069,9 +1073,9 @@ typedef struct sml_bie_params {
     int32_t selectionCrieriaNum = 1;
 
     int32_t pdkStg2Thresh4Selection = 75;
-    float snrThreshHighInDb = 15.0f;
-    float snrThreshMediumInDb = 15.0f;
-    float snrThreshLowInDb = 15.0f;
+    float snrThreshHighInDb = 12.0f;
+    float snrThreshMediumInDb = 12.0f;
+    float snrThreshLowInDb = 12.0f;
     float signalRmsThreshLowInDb = 70.0f;
     float signalRmsThreshMediumInDb = 70.0f;
     float signalRmsThreshHighInDb = 70.0f;
@@ -1095,16 +1099,17 @@ typedef struct sml_bie_params {
     uint32_t choppingFrameThreshold = 8;
     listen_epd_params epdParams;
 
-    uint32_t checkClipped = false;
+    uint32_t checkClipped = true;
     uint32_t nClippingThreshold = 160; // 10ms, but not consecutive
     float clippingRatioThreshold = 0.004; // 0.4% of filtered sample.
     uint32_t enableZeroProcessingForPdkXS = false;
     uint32_t nZerosPaddingFrames = 180;
-    // 30*4b - total 272b
+    uint32_t nZeroPad10msFrames4Pdk2ndStg = 30;
+    // 31*4b - total 276b
 
     //========  reserved memory ========
-    uint32_t reserved[40] = { 0, };
-    // 40*4b - total 432b
+    uint32_t reserved[39] = { 0, };
+    // 39*4b - total 432b
 
 } sml_bie_params_t;
 
@@ -1130,6 +1135,8 @@ typedef struct sml_bie_generate_updated_model_inp_cfg {
 typedef struct sml_bie_generate_updated_model_out {
     int32_t is_bie_udm_model_generated;
     int32_t debug_var;
+    uint32_t pos_selected_timestamp_in_epoch_arr[SML_BIE_N_MAX_POSITIVE_SELECTED];
+    int32_t pos_selected_timestamp_in_epoch_arr_filled_size;
     int32_t reserved[10];
 } sml_bie_generate_updated_model_out_t;
 
@@ -1174,6 +1181,7 @@ typedef enum _SML_BIE_CONFIG_STRUCTURE_ID {
     SML_BIE_CONFIG_ID_REINIT = 1015, // To reinit with updated udm model
     SML_BIE_CONFIG_ID_DELETE_DB = 1016,
     SML_BIE_CONFIG_ID_RESTORE_INITIAL_ENROLL_MODEL_AND_DELETE_DB = 1017,
+    SML_BIE_CONFIG_ID_DB_RESET_EXCEPT_INITIAL_ENROLLS = 1018,
 } SML_BIE_CONFIG_STRUCTURE_ID;
 
 // List of APIs
