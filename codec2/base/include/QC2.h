@@ -13,7 +13,11 @@
 #ifdef __ANDROID__
 #include "android/QC2Log.h"
 #else  // linux/win
-#include "host/QC2Log.h"
+#include "android/QC2Log.h"
+#ifdef __LINUX__
+#include <inttypes.h>
+#include <cstring>
+#endif
 #endif
 
 #include "QC2OS.h"

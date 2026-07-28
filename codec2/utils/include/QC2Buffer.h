@@ -9,6 +9,7 @@
 
 #include <unordered_map>
 #include <list>
+#include <vector>
 #include <mutex>
 #include <C2Buffer.h>
 #include "QC2Event.h"

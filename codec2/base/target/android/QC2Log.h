@@ -9,6 +9,7 @@
 
 #include <utils/Log.h>
 #include <utils/Trace.h>
+#include <cutils/trace.h>
 
 namespace qc2audio {
 
