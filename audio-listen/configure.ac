@@ -26,7 +26,10 @@ AC_PROG_LN_S
 AC_PROG_MAKE_SET
 PKG_PROG_PKG_CONFIG
 
-AC_CONFIG_FILES([ Makefile ])
+AC_CONFIG_FILES([
+    Makefile
+    audio-listen.pc
+])
 
 AC_OUTPUT
 

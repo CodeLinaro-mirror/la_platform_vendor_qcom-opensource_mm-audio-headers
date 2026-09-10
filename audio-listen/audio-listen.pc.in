@@ -1,0 +1,10 @@
+prefix=@prefix@
+exec_prefix=@exec_prefix@
+libdir=@libdir@
+includedir=@includedir@
+
+Name: Listen sound model header
+Description: Common headers linked by other sva libs
+Version: @VERSION@
+Libs: -L${libdir}
+Cflags: -I${includedir}/audiolisten
