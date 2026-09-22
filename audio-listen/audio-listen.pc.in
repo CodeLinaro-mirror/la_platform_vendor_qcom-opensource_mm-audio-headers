@@ -7,4 +7,4 @@ Name: Listen sound model header
 Description: Common headers linked by other sva libs
 Version: @VERSION@
 Libs: -L${libdir}
-Cflags: -I${includedir}/audiolisten
+Cflags: -I${includedir}/audio-listen
